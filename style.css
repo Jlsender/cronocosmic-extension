@@ -1,0 +1,248 @@
+/* *** 20.471. Desenvolupament d'aplicacions interactives - Universitat Oberta de Catalunya - Curs 2025-26/2   *** */
+/* ***                                      R3. Extensió de navegador                                          *** */
+/* ***                                         José López Sender                                               *** */
+/* ***                                             style.css                                                   *** */
+
+
+/* Tipografia */
+
+@font-face {
+  font-family: 'Orbitron';
+  src: url('Orbitron-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+/* Variables globals */
+
+:root {
+  --bg-deep:      #000000;
+  --bg-panel:     #07030f;
+  --accent-blue:  #6FE8FF;
+  --accent-red:   #FF5A6E;
+  --accent-white: #DCF0FF;
+  --text-main:    #e0eeff;
+  --text-muted:   #4a5a70;
+  --border:       rgba(111, 232, 255, 0.15);
+  --radius:       4px;
+  --font:         'Orbitron', 'Courier New', monospace;
+}
+
+
+/* Estils principals */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 300px;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font);
+  font-size: 10px;
+  user-select: none;
+  overflow: hidden;
+}
+
+
+/* Estils de la capçalera */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  gap: 6px;
+}
+
+.app-title {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+
+/* Etiqueta de la fase de l'estrella -- El color canvia amb JS */
+
+.fase-label {
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  flex: 1;
+  text-align: center;
+  transition: color 2s ease;
+  color: #FFD97A;
+}
+
+
+/* Classes dels colors de les diferents fases aplicades pel JS */
+
+.fase-label.fase-solar   { color: #FFD97A; }   
+.fase-label.fase-gegant  { color: #FF8C42; }   
+.fase-label.fase-nana    { color: #B8D8FF; }   
+
+
+/* Botò de canvi de mode */
+
+.btn-mode {
+  font-family: var(--font);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 3px 7px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.btn-mode:hover          { color: var(--accent-blue); border-color: var(--accent-blue); }
+.btn-mode.mode-down      { color: var(--accent-red);  border-color: rgba(255,90,110,0.4); }
+
+
+/* Contenidor del canvas */
+
+#canvas-container {
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#canvas-container canvas { display: block; }
+
+
+/* Indicador del temps */
+
+.time-display {
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--accent-white);
+  padding: 8px 0 4px;
+  background: var(--bg-deep);
+  transition: text-shadow 0.4s, color 0.4s;
+}
+
+.time-display.running  { text-shadow: 0 0 14px rgba(111,232,255,0.55); }
+
+.time-display.finished {
+  color: var(--accent-red);
+  text-shadow: 0 0 18px rgba(255,90,110,0.6);
+  animation: pulse-red 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-red {
+  from { text-shadow: 0 0 8px  rgba(255,90,110,0.4); }
+  to   { text-shadow: 0 0 24px rgba(255,90,110,0.9); }
+}
+
+
+/* Slider */
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+}
+
+.slider-row.hidden { display: none; }
+
+.slider-label {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.slider-value {
+  font-size: 8px;
+  color: var(--accent-blue);
+  white-space: nowrap;
+  min-width: 34px;
+  text-align: right;
+}
+
+.cosmic-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(to right, var(--accent-blue), rgba(111,232,255,0.2));
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.cosmic-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 6px rgba(111,232,255,0.7);
+  cursor: pointer;
+}
+
+.cosmic-slider::-moz-range-thumb {
+  width: 12px; height: 12px;
+  border: none; border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 6px rgba(111,232,255,0.7);
+  cursor: pointer;
+}
+
+
+/* Botons principals */
+
+.controls {
+  display: flex;
+  gap: 6px;
+  padding: 7px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.btn {
+  font-family: var(--font);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 6px 0;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  flex: 2;
+  background: rgba(111,232,255,0.10);
+  color: var(--accent-blue);
+  border-color: rgba(111,232,255,0.35);
+}
+
+.btn-primary:hover  { background: rgba(111,232,255,0.20); box-shadow: 0 0 10px rgba(111,232,255,0.25); }
+.btn-primary.active { background: rgba(111,232,255,0.18); border-color: var(--accent-blue); box-shadow: 0 0 10px rgba(111,232,255,0.3); }
+
+.btn-secondary {
+  flex: 1;
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover { color: var(--text-main); border-color: rgba(111,232,255,0.3); }

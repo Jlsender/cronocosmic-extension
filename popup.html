@@ -1,0 +1,59 @@
+<!-- *** 20.471. Desenvolupament d'aplicacions interactives - Universitat Oberta de Catalunya - Curs 2025-26/2   *** -->
+<!-- ***                                      R3. Extensió de navegador                                          *** -->
+<!-- ***                                         José López Sender                                               *** -->
+<!-- ***                                            popup.html                                                   *** -->
+
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <title>CRONOCÒSMIC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+  <!-- Capçalera -->
+
+  <header class="app-header">
+    <span class="app-title">CRONOCÒSMIC</span>
+    <span class="fase-label" id="faseLabel">FASE SOLAR</span>
+    <button class="btn-mode" id="btnMode">▲ AMUNT</button>
+  </header>
+
+
+  <!-- Canvas -->
+
+  <div id="canvas-container"></div>
+
+
+  <!-- Indicador del teops -->
+
+  <div class="time-display" id="timeDisplay">00:00</div>
+
+
+  <!-- Slider -->
+
+  <div class="slider-row hidden" id="sliderRow">
+    <span class="slider-label">Durada</span>
+    <input type="range" id="durationSlider" class="cosmic-slider"
+           min="1" max="60" value="25" />
+    <span class="slider-value" id="sliderValue">25 min</span>
+  </div>
+
+
+  <!-- Botons -->
+   
+  <div class="controls">
+    <button class="btn btn-primary" id="btnStartStop">▶ INICIA</button>
+    <button class="btn btn-secondary" id="btnReset">↺ RESET</button>
+  </div>
+
+
+  <!-- p5.js -->
+  <script src="p5.min.js"></script>
+  <script src="sketch.js"></script>
+
+</body>
+</html>
